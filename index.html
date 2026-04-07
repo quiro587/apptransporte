@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAQ Bus - Generador de Planillas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./favicon.ico?v=2" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Transporte de Pasajeros - MAQ Bus</h1>
+            <nav class="nav-tabs">
+                <button class="btn-tab active" onclick="cambiarVentana('planilla')">Emitir Planilla</button>
+                <button class="btn-tab" onclick="cambiarVentana('gestion')">Gestionar Pasajeros</button>
+                <button class="btn-tab" style="background-color: #2ecc71; color: white;" onclick="cambiarVentana('estadisticas')">Caja Mensual 💰</button>
+            </nav>
+        </header>
+
+        <main id="vista-planilla" class="vista-seccion activa">
+            <aside class="columna-izquierda">
+                <section class="config">
+                    <div class="input-group">
+                        <label>Buscar Pasajero (Predictor):</label>
+                        <input type="text" id="busqueda-pasajero" list="lista-prediccion" placeholder="Escribí el nombre...">
+                        <datalist id="lista-prediccion"></datalist>
+                    </div>
+                    <div class="input-group">
+                        <label for="select-pasajero">Pasajero Seleccionado:</label>
+                        <select id="select-pasajero">
+                            <option value="">-- Seleccionar --</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="valor-km">Valor KM ($):</label>
+                        <input type="number" id="valor-km" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label for="select-mes">Mes:</label>
+                        <select id="select-mes">
+                            <option value="Enero">Enero</option><option value="Febrero">Febrero</option>
+                            <option value="Marzo" selected>Marzo</option><option value="Abril">Abril</option>
+                            <option value="Mayo">Mayo</option><option value="Junio">Junio</option>
+                            <option value="Julio">Julio</option><option value="Agosto">Agosto</option>
+                            <option value="Septiembre">Septiembre</option><option value="Octubre">Octubre</option>
+                            <option value="Noviembre">Noviembre</option><option value="Diciembre">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="select-anio">Año:</label>
+                        <select id="select-anio">
+                            <option value="2025">2025</option><option value="2026" selected>2026</option>
+                            <option value="2027">2027</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="totales">
+                    <div class="resumen">
+                        <p>Total KM: <span id="total-km">0</span> km</p>
+                        <p>Total Mensual: <strong>$<span id="total-dinero">0</span></strong></p>
+                    </div>
+                    <div class="botones-verticales">
+                        <button id="btn-generar" class="btn-success">GENERAR EXCEL</button>
+                        <button id="btn-limpiar" class="btn-warning">LIMPIAR CALENDARIO</button>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="calendario-container">
+                <h3>Asistencia del Mes</h3>
+                <div id="calendario" class="grid-dias"></div>
+            </section>
+        </main>
+
+        <section id="vista-gestion" class="vista-seccion">
+            <div class="admin-panel">
+                <h3>Agregar Nuevo Pasajero</h3>
+                <div class="form-row">
+                    <input type="text" id="nuevo-nombre" placeholder="Nombre Completo">
+                    <input type="text" id="nuevo-dni" placeholder="DNI">
+                    <input type="text" id="nuevo-afiliado" placeholder="Nro Afiliado">
+                    <input type="number" id="nuevo-km" placeholder="KM diarios">
+                    
+                    <select id="nuevo-id-centro"></select>
+                    <select id="nuevo-id-jornada"></select>
+                    <select id="nuevo-id-mutual"></select>
+                    
+                    <button id="btn-guardar-pasajero" class="btn-primary">Guardar</button>
+                </div>
+            </div>
+
+            <div class="tabla-container">
+                <h3>Pasajeros Registrados</h3>
+                <table class="tabla-pasajeros">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>DNI</th>
+                            <th>KM</th>
+                            <th>Prestación</th>
+                            <th>Mutual</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-body-pasajeros"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="vista-estadisticas" class="vista-seccion">
+            <div class="tabla-container">
+                <button id="btn-vaciar-caja" style="background: red; color: white;">Vaciar Caja</button>
+                <h3 style="margin-bottom: 20px;">Resumen de Ganancias Mensuales (Suma de todos los chicos)</h3>
+                <table class="tabla-pasajeros">
+                    <thead>
+                        <tr style="background-color: #27ae60; color: white;">
+                            <th>Mes / Año</th>
+                            <th>Cantidad de Chicos</th>
+                            <th>Total KM del Mes</th>
+                            <th>Ganancia Total ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-estadisticas-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* --- 1. BASE Y CONTENEDOR --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+/* --- 2. NAVEGACIÓN --- */
+.nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 15px;
+}
+
+.btn-tab {
+    padding: 10px 25px;
+    border: none;
+    background: #ecf0f1;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-tab.active {
+    background: #3498db;
+    color: white;
+}
+
+.vista-seccion {
+    display: none;
+}
+
+.vista-seccion.activa {
+    display: flex; 
+    gap: 30px;
+}
+
+#vista-gestion.activa {
+    display: block;
+}
+
+/* --- 4. CONFIGURACIÓN --- */
+.columna-izquierda {
+    flex: 1;
+    min-width: 320px;
+}
+
+.config, .totales {
+    background: #e8f4fd;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+select, input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- 5. CALENDARIO --- */
+.calendario-container {
+    flex: 2;
+    min-width: 400px;
+}
+
+.grid-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.dia {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dia.seleccionado {
+    background-color: #2ecc71;
+    color: white;
+}
+
+/* --- 6. BOTONES --- */
+.btn-success { background: #27ae60; color: white; border: none; padding: 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-warning { background: #f39c12; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; }
+.btn-primary { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.btn-delete { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+
+/* --- 7. TABLA GESTIÓN --- */
+.admin-panel {
+    background: #fdf2e9;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e67e22;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tabla-pasajeros {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla-pasajeros th, .tabla-pasajeros td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}

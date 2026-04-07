@@ -1,0 +1,45 @@
+{
+  "name": "apptransporte",
+  "version": "1.0.0",
+  "description": "App para MAQ Bus",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
+  },
+  "keywords": [],
+  "author": "MAQbus",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1",
+    "exceljs": "^4.4.0",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.1",
+    "@electron-forge/maker-squirrel": "^7.11.1",
+    "@electron-forge/maker-zip": "^7.11.1",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.1",
+    "electron": "^41.1.0"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "icon": "./favicon",
+        "extraResource": [
+          "transporte_estudio.db"
+        ]
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "setupIcon": "./favicon.ico"
+          }
+        }
+      ]
+    }
+  }
+}
