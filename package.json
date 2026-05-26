@@ -4,12 +4,11 @@
   "description": "App para MAQ Bus",
   "main": "main.js",
   "scripts": {
-    "start": "electron-forge start",
-    "package": "electron-forge package",
-    "make": "electron-forge make"
+    "start": "electron .",
+    "dist": "electron-builder"
   },
   "keywords": [],
-  "author": "MAQbus",
+  "author": "Agustin Quiroga",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
@@ -18,28 +17,19 @@
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
-    "@electron-forge/cli": "^7.11.1",
-    "@electron-forge/maker-squirrel": "^7.11.1",
-    "@electron-forge/maker-zip": "^7.11.1",
-    "@electron-forge/plugin-auto-unpack-natives": "^7.11.1",
-    "electron": "^41.1.0"
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1",
+    "electron-packager": "^17.1.2"
   },
-  "config": {
-    "forge": {
-      "packagerConfig": {
-        "icon": "./favicon",
-        "extraResource": [
-          "transporte_estudio.db"
-        ]
-      },
-      "makers": [
-        {
-          "name": "@electron-forge/maker-squirrel",
-          "config": {
-            "setupIcon": "./favicon.ico"
-          }
-        }
-      ]
+  "build": {
+    "appId": "com.maqbus.app",
+    "productName": "MAQ Bus App",
+    "win": {
+      "target": "portable",
+      "icon": "favicon.ico"
+    },
+    "directories": {
+      "output": "dist"
     }
   }
 }

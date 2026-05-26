@@ -4,8 +4,8 @@ const fs = require('fs');
 
 function createWindow() {
     const win = new BrowserWindow({
-        width: 1000,
-        height: 800,
+        width: 1200,
+        height: 900,
         icon: path.join(__dirname, 'favicon.ico'),
         webPreferences: {
             nodeIntegration: true,
@@ -13,43 +13,28 @@ function createWindow() {
         }
     });
 
-    // --- CONFIGURACIÓN DE LA BASE DE DATOS ---
+    // --- LA SOLUCIÓN DEFINITIVA PARA LA BASE DE DATOS ---
+    // Si la app está empaquetada (.exe), busca al lado del .exe
+    // Si estás programando, busca en la carpeta del proyecto
+    const baseDir = app.isPackaged 
+        ? path.dirname(app.getPath('exe')) 
+        : __dirname;
+
     const dbName = 'transporte_estudio.db';
-    const userDataPath = app.getPath('userData'); 
-    const destPath = path.join(userDataPath, dbName);
+    const dbPath = path.join(baseDir, dbName);
 
-    // 1. Verificamos si la carpeta existe
-    if (!fs.existsSync(userDataPath)) {
-        fs.mkdirSync(userDataPath, { recursive: true });
-    }
+    // Guardamos la ruta en una variable global para que el renderer la pueda usar si la necesita
+    global.dbPath = dbPath;
 
-    // 2. Verificamos si el archivo de la DB ya está ahí
-    if (!fs.existsSync(destPath)) {
-        // Ruta cuando la app está instalada vs cuando estás programando
-        const sourcePath = app.isPackaged 
-            ? path.join(process.resourcesPath, dbName) 
-            : path.join(__dirname, dbName);
-
-        if (fs.existsSync(sourcePath)) {
-            try {
-                fs.copyFileSync(sourcePath, destPath);
-            } catch (err) {
-                console.error("Error al copiar la base de datos:", err);
-            }
-        }
-    }
+    console.log("Buscando base de datos en:", dbPath);
 
     win.loadFile('index.html');
 }
 
-// INICIO SEGURO: Esperamos a que app esté listo antes de pedirle rutas o nombres
 app.whenReady().then(() => {
-    app.name = "AppTransporte"; 
     createWindow();
 });
 
 app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') {
-        app.quit();
-    }
+    if (process.platform !== 'darwin') app.quit();
 });
